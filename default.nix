@@ -17,7 +17,10 @@ in
   curseforge = callPackage ./pkgs/curseforge { };
   etterna = callPackage ./pkgs/etterna { };
   gdstash = callPackage ./pkgs/gdstash { };
-  github-desktop = callPackage ./pkgs/github-desktop { };
+  github-desktop = callPackage ./pkgs/github-desktop {
+    # As an overlay, callPackage would pass this package to itself instead of the original.
+    inherit (pkgs) github-desktop;
+  };
   linux-wallpaperengine-git = callPackage ./pkgs/linux-wallpaperengine-git { };
   lunar-tear = callPackage ./pkgs/lunar-tear { };
   rpcs3-git = callPackage ./pkgs/rpcs3-git { };
