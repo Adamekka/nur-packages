@@ -16,8 +16,7 @@ The push fails if `main` changed during the checks. In that case, start the
 day. GitHub's **Re-run failed jobs** reuses the old commit, so it fails again.
 
 The repository must allow workflows to push to `main`. These pushes do not start
-other workflows, so an updated package reaches the binary cache with the next
-daily `Build and populate cache` run.
+other workflows. NUR checks for new commits every hour.
 
 GD Stash is the exception and is [updated by hand](gdstash.md).
 
@@ -46,13 +45,14 @@ scripts/check-package lunar-tear
 Give the package a `passthru.updateScript` and add its name to the list in
 `.github/workflows/update.yml`.
 
-## Binary cache
+## Builds
 
-`Build and populate cache` runs on pull requests, on pushes to `main`, and daily.
-It builds the free packages against the current `nixos-unstable`, uploads them to
-the [Cachix cache](https://adamekka.cachix.org), and tells NUR about the new
-revision.
+The `Build` workflow runs on pull requests, on pushes to `main`, and daily. It
+builds the free packages against the current `nixos-unstable` instead of
+`flake.lock`, because NUR users bring their own nixpkgs. On `main`, it then asks
+NUR to update right away.
 
-Unfree packages are never uploaded. Pull requests and pushes check them
-separately, except RPCS3, which takes about 40 minutes to build and is only
-checked by updates.
+Pull requests and pushes also check the unfree packages, except RPCS3, which
+takes about 40 minutes to build and is only checked by updates.
+
+There is no public binary cache, so users build the packages themselves.

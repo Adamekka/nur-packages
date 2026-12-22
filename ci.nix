@@ -1,14 +1,9 @@
-# Selects the packages that CI builds and uploads to the public binary cache.
+# Lists the packages that CI builds with the current nixos-unstable.
 {
   pkgs ? import <nixpkgs> { },
 }:
 
-let
-  packages = builtins.attrValues (import ./default.nix { inherit pkgs; });
-in
-{
-  cacheOutputs = builtins.concatMap (package: map (output: package.${output}) package.outputs) (
-    # Unfree packages must not be redistributed, even where the local Nix config allows them.
-    builtins.filter (package: !package.meta.broken && !package.meta.unfree) packages
-  );
-}
+# Nix refuses to evaluate unfree packages by default, so CI checks those separately.
+builtins.filter (package: !package.meta.broken && !package.meta.unfree) (
+  builtins.attrValues (import ./default.nix { inherit pkgs; })
+)

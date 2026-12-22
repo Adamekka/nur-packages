@@ -4,4 +4,4 @@
 - [ChatGPT](chatgpt.md): installation, runtime compatibility, and updates.
 - [CurseForge](curseforge.md): installation, account login, runtime compatibility, and updates.
 - [GD Stash](gdstash.md): finding and packaging new releases by hand.
-- [Updates and CI](updates.md): daily updates, checks, and the binary cache.
+- [Updates and CI](updates.md): daily updates, checks, and builds.
