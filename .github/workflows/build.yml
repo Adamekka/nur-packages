@@ -30,6 +30,18 @@ jobs:
       - name: Check workflows
         run: nix run --inputs-from . nixpkgs#actionlint
 
+      - name: Check Python
+        run: |
+          mapfile -t files < <(git ls-files '*.py' scripts/update-gdstash)
+          nix run --inputs-from . nixpkgs#ruff -- check "${files[@]}"
+          nix run --inputs-from . nixpkgs#ruff -- format --check "${files[@]}"
+
+      - name: Check shell scripts
+        run: |
+          nix run --inputs-from . nixpkgs#shellcheck -- scripts/{check-package,update-package}
+          # SC2239: the build fills in this script's interpreter.
+          nix run --inputs-from . nixpkgs#shellcheck -- --shell bash --exclude SC2239 pkgs/lunar-tear/lunar-tear-start.sh
+
   # Uses the nixpkgs that NUR users have, rather than flake.lock.
   cache:
     runs-on: ubuntu-24.04
