@@ -108,10 +108,15 @@ in
       x264 = lib.getDev x264;
     })
     ./enable-wireless-toggle.patch
+    ./fix-cargo-target-dir.patch
     ./use-bundled-adb.patch
   ];
 
   pname = "alvr-git";
+
+  # Nixpkgs' substitutions fix release-only code and dependencies, and fail when they find no match.
+  postPatch = "";
+
   inherit src;
   version = "20.14.1-unstable-2026-11-08";
 })
